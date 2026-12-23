@@ -11,15 +11,15 @@
 		<div id="wrapper">
 			<header id="layout-header">
 				<h1><a href="/">My Website</a></h1>
+				<aside id="layout-nav">
+					{% set root = get_section(path="_index.md") %}
+					{% for p in root.pages %}
+						<p>
+						<a href="{{ p.permalink }}">{{ p.title }}</a>
+						</p>
+					{% endfor %}
+				</aside>
 			</header>
-			<aside id="layout-nav">
-				{% set root = get_section(path="_index.md") %}
-				{% for p in root.pages %}
-					<p>
-					<a href="{{ p.permalink }}">{{ p.title }}</a>
-					</p>
-				{% endfor %}
-			</aside>
 			<article id="layout-content">
 				{% block content %}
 				{% endblock content %}
